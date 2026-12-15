@@ -1,0 +1,41 @@
+
+class Solution {
+    public int shipWithinDays(int[] weights, int days) {
+
+        int n = weights.length;
+        int min = 0;
+        int max = 0;
+
+        for(int i = 0;i < n;i++){
+            min = Math.max(weights[i],min);
+            max = max + weights[i];
+        }
+
+        while(min < max){
+
+            int mid = min + (max - min)/2;
+
+            int daysused = 1;
+            int currentload = 0;
+
+            for(int j = 0;j<n;j++){
+
+                if(currentload + weights[j] > mid){
+                    daysused++;
+                    currentload = 0;
+                }
+
+                currentload = currentload + weights[j];
+            }
+
+            if(daysused <= days){
+                max = mid;
+            }
+            else{
+                min = mid + 1;
+            }
+        }
+
+        return min;
+    }
+}
